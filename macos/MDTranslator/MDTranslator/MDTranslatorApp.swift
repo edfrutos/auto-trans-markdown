@@ -87,7 +87,10 @@ struct MDTranslatorApp: App {
             Group {
                 if serverManager.state == .running {
                     WebView(url: URL(string: "http://127.0.0.1:\(serverManager.serverPort)")!)
-                        .frame(width: windowWidth, height: windowHeight)
+                        // Tamaño flexible: la web ocupa toda la ventana al redimensionarla o en
+                        // pantalla completa (con un tamaño fijo quedaba centrada con márgenes vacíos).
+                        .frame(minWidth: 900, idealWidth: windowWidth, maxWidth: .infinity,
+                               minHeight: 600, idealHeight: windowHeight, maxHeight: .infinity)
                         // DROP-01: acepta .md arrastrados directamente sobre la ventana
                         .onDrop(of: [UTType.fileURL], isTargeted: $isDropTargeted) { providers in
                             handleFileDrop(providers: providers)
