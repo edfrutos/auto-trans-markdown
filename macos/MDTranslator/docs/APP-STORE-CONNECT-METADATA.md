@@ -15,7 +15,7 @@ Documento de trabajo para cumplimentar la ficha de **MDTranslator** en App Store
 | Categoría principal | Productividad |
 | Categoría secundaria | Herramientas para desarrolladores |
 
-> **Versión elegida (28/11/2026):** `3.4 (10)`. El primer Archive salió como `3.0 (1)` porque el target «MDTranslator App Store» heredó la versión por defecto, pero su código es el de `main` (v3.3 publicada en GitHub + fases 28–32: WKWebView persistente, Configuración nativa, historial, estimación de coste y tests E2E; 162 tests en verde). Se numera por encima de la 3.3 (7) de descarga directa para no confundir. En App Store Connect, la versión de la ficha debe ser `3.4` (no `1.0` ni `3.0`).
+> **Versión elegida (28/11/2026):** `3.4 (11)`. El primer Archive salió como `3.0 (1)` porque el target «MDTranslator App Store» heredó la versión por defecto, pero su código es el de `main` (v3.3 publicada en GitHub + fases 28–32: WKWebView persistente, Configuración nativa, historial, estimación de coste y tests E2E; 162 tests en verde). Se numera por encima de la 3.3 (7) de descarga directa para no confundir. En App Store Connect, la versión de la ficha debe ser `3.4` (no `1.0` ni `3.0`).
 >
 > La 3.3 (7) de GitHub está firmada *ad hoc* (sin Developer ID ni notarización) y lleva Sparkle: no sirve como base para la tienda.
 
@@ -142,7 +142,7 @@ Decisión pendiente. Una opción coherente es ofrecerla gratis, ya que cada usua
 ## Lista de comprobación previa al envío
 
 - [x] La versión de App Store Connect es `3.4`, no `1.0`.
-- [x] La compilación asociada es `3.4 (10)` (o superior) y pertenece a `com.edefrutos.md-translator.appstore`.
+- [x] La compilación asociada es `3.4 (11)` (o superior) y pertenece a `com.edefrutos.md-translator.appstore`.
 - [x] El .pkg se ha generado con `scripts/package-appstore.sh` (no con «Distribute App» de Xcode) y se ha probado desde TestFlight.
 - [x] La descripción, el texto promocional y las palabras clave están cumplimentados.
 - [x] Se ha creado y publicado `https://efjdev.com/mdtranslator/`.
@@ -181,7 +181,7 @@ Lo que la versión de descarga directa hace y la de la Mac App Store no puede ha
 APPSTORE_IDENTITY="Apple Distribution: Eugenio de Frutos Sanchez (V29BTBRY6G)" \
 INSTALLER_IDENTITY="3rd Party Mac Developer Installer: Eugenio de Frutos Sanchez (V29BTBRY6G)" \
 scripts/package-appstore.sh
-open -a Transporter .build-cache/appstore/MDTranslator-3.4-10.pkg
+open -a Transporter .build-cache/appstore/MDTranslator-3.4-11.pkg
 ```
 
 4. Probar desde TestFlight (instalada en /Applications, con sandbox real): arranque, traducción, glosario, memoria, lote, abrir/guardar archivos y exportar PDF.
@@ -190,6 +190,10 @@ open -a Transporter .build-cache/appstore/MDTranslator-3.4-10.pkg
 ### Recursos externos de la interfaz web
 
 Resuelto en la PR #1 (`chore/web-sin-cdn`): Tailwind, la fuente Plus Jakarta Sans y marked, DOMPurify y diff-match-patch se sirven desde `static/vendor/` (`scripts/build-web-vendor.sh`). La interfaz ya no contacta con cdn.tailwindcss.com, Google Fonts ni jsDelivr. Tras fusionarla hay que volver a archivar con un build nuevo (10).
+
+### Build 11: archivos estáticos en el sandbox
+
+El build 10 servía `/static` con error 500 dentro del sandbox: `mimetypes` intentaba leer `/etc/apache2/mime.types` y el sandbox lo deniega. Se arregla en la PR #3 (`src/static_mime.py`). **No envíes el build 10 a revisión**: usa el 3.4 (11).
 
 ### Cuestionario de privacidad (App Store Connect → Privacidad de la app)
 
