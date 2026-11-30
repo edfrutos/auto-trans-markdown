@@ -8,7 +8,9 @@
 //   para que SUEnableAutomaticChecks surta efecto. didFindValidUpdate postea
 //   .sparkleUpdateAvailable para mostrar el badge en el menú bar (SPARK-03).
 import AppKit
+#if !APP_STORE
 import Sparkle
+#endif
 
 extension Notification.Name {
     /// Posteada cuando Sparkle encuentra una actualización válida disponible (SPARK-03).
@@ -22,6 +24,7 @@ final class UpdateManager: NSObject {
 
     static let shared = UpdateManager()
 
+#if !APP_STORE
     // lazy var permite pasar `self` como updaterDelegate sin captura antes de init completo.
     // El primer acceso a updaterController siempre ocurre desde @MainActor, así que
     // la inicialización lazy es segura con respecto a la aislación de actores.
@@ -54,6 +57,13 @@ final class UpdateManager: NSObject {
     func activate() {
         _ = updaterController
     }
+#else
+    var canCheckForUpdates: Bool { false }
+
+    func checkForUpdates() {}
+
+    func activate() {}
+#endif
 }
 
 // MARK: - SPUUpdaterDelegate (CRASH-01 + SPARK-03)
@@ -61,6 +71,7 @@ final class UpdateManager: NSObject {
 // El delegate controla:
 //   - si Sparkle puede enviar el perfil anónimo del sistema (CRASH-01)
 //   - notificación cuando hay actualización disponible para el badge del menú bar (SPARK-03)
+#if !APP_STORE
 extension UpdateManager: SPUUpdaterDelegate {
     nonisolated
     func updater(
@@ -84,3 +95,4 @@ extension UpdateManager: SPUUpdaterDelegate {
         }
     }
 }
+#endif

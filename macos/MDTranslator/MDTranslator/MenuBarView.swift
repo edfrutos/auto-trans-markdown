@@ -51,10 +51,12 @@ struct MenuBarView: View {
         }
         .keyboardShortcut(",", modifiers: .command)
 
+#if !APP_STORE
         Button("Buscar actualizaciones…") {
             UpdateManager.shared.checkForUpdates()
         }
         .disabled(!UpdateManager.shared.canCheckForUpdates)
+#endif
 
         Divider()
 

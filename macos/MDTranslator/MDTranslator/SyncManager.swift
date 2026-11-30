@@ -45,8 +45,30 @@ final class SyncManager: ObservableObject {
     // MARK: - Init
 
     private init() {
+#if APP_STORE
+        // Mac App Store: el sandbox no permite escribir en ~/Library/Mobile Documents.
+        isICloudEnabled = false
+#else
         isICloudEnabled = UserDefaults.standard.bool(forKey: SyncManager.iCloudSyncKey)
+#endif
     }
+
+#if APP_STORE
+    static let isAppStoreBuild = true
+#else
+    static let isAppStoreBuild = false
+#endif
+
+#if APP_STORE
+    /// Variante Mac App Store: glosario, memoria y salidas viven en Application Support,
+    /// que el sandbox redirige al contenedor de la app. El bundle es de solo lectura.
+    static var appStoreDataDir: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("MDTranslator", isDirectory: true)
+        try? FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
+        return base
+    }
+#endif
 
     // MARK: - Rutas efectivas
 
@@ -100,16 +122,24 @@ final class SyncManager: ObservableObject {
 
     /// Ruta efectiva del glosario según la preferencia de sync.
     var effectiveGlossaryPath: String? {
+#if APP_STORE
+        return SyncManager.appStoreDataDir.appendingPathComponent(SyncManager.glossaryFileName).path
+#else
         guard isICloudEnabled,
               let path = SyncManager.iCloudGlossaryPath?.path else { return nil }
         return path
+#endif
     }
 
     /// Ruta efectiva de la TM según la preferencia de sync.
     var effectiveDBPath: String? {
+#if APP_STORE
+        return SyncManager.appStoreDataDir.appendingPathComponent(SyncManager.dbFileName).path
+#else
         guard isICloudEnabled,
               let path = SyncManager.iCloudDBPath?.path else { return nil }
         return path
+#endif
     }
 
     // MARK: - Activar sync (SYNC-03)
@@ -119,6 +149,9 @@ final class SyncManager: ObservableObject {
     /// - Returns: nil si OK, mensaje de error si falló.
     @discardableResult
     func enableICloudSync() -> String? {
+        if SyncManager.isAppStoreBuild {
+            return "La sincronización con iCloud Drive no está disponible en la versión de la Mac App Store."
+        }
         guard let dir = SyncManager.iCloudDir else {
             return "iCloud Drive no está disponible en este Mac."
         }

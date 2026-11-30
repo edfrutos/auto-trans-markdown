@@ -8,7 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		6907235A2FD6C53F001505C5 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 690723592FD6C53F001505C5 /* WebKit.framework */; };
-		690723652FD720E8001505C5 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 690723642FD720E8001505C5 /* Sparkle */; };
+		696DC9DB30B9A59B00125833 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 696DC9DA30B9A59B00125833 /* Sparkle */; };
+		69716FCD30B9BC4600D8C590 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 690723592FD6C53F001505C5 /* WebKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -17,10 +18,19 @@
 		690723562FD6C4B0001505C5 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Commands.swift; path = MDTranslator/Commands.swift; sourceTree = "<group>"; };
 		690723572FD6C4B0001505C5 /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = KeychainManager.swift; path = MDTranslator/KeychainManager.swift; sourceTree = "<group>"; };
 		690723592FD6C53F001505C5 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		69716FD330B9BC4600D8C590 /* MDTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MDTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		69716FEA30B9BC4600D8C590 /* MDTranslator copy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "MDTranslator copy-Info.plist"; path = "/Volumes/Proyectos/__.__002.-Fuera de Apple Connect/auto-trans-markdown/macos/MDTranslator/MDTranslator copy-Info.plist"; sourceTree = "<absolute>"; };
 		699862752FD0B0B700582E86 /* MDTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MDTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		69716FEB30B9BC4700D8C590 /* Exceptions for "MDTranslator" folder in "MDTranslator App Store" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 69716FC830B9BC4600D8C590 /* MDTranslator App Store */;
+		};
 		699862AA2FD0B0B800582E86 /* Exceptions for "MDTranslator" folder in "MDTranslator" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -35,6 +45,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				699862AA2FD0B0B800582E86 /* Exceptions for "MDTranslator" folder in "MDTranslator" target */,
+				69716FEB30B9BC4700D8C590 /* Exceptions for "MDTranslator" folder in "MDTranslator App Store" target */,
 			);
 			path = MDTranslator;
 			sourceTree = "<group>";
@@ -42,12 +53,20 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		69716FCC30B9BC4600D8C590 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69716FCD30B9BC4600D8C590 /* WebKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		699862722FD0B0B700582E86 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				6907235A2FD6C53F001505C5 /* WebKit.framework in Frameworks */,
-				690723652FD720E8001505C5 /* Sparkle in Frameworks */,
+				696DC9DB30B9A59B00125833 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -71,6 +90,7 @@
 				690723542FD6C4B0001505C5 /* WebView.swift */,
 				699862772FD0B0B700582E86 /* MDTranslator */,
 				690723582FD6C53F001505C5 /* Frameworks */,
+				69716FEA30B9BC4600D8C590 /* MDTranslator copy-Info.plist */,
 				699862762FD0B0B700582E86 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -79,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				699862752FD0B0B700582E86 /* MDTranslator.app */,
+				69716FD330B9BC4600D8C590 /* MDTranslator.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -86,6 +107,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		69716FC830B9BC4600D8C590 /* MDTranslator App Store */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 69716FD030B9BC4600D8C590 /* Build configuration list for PBXNativeTarget "MDTranslator App Store" */;
+			buildPhases = (
+				69716FCA30B9BC4600D8C590 /* Sources */,
+				69716FCB30B9BC4600D8C590 /* Copy Python Bundle & Backend */,
+				69716FCC30B9BC4600D8C590 /* Frameworks */,
+				69716FCF30B9BC4600D8C590 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				699862772FD0B0B700582E86 /* MDTranslator */,
+			);
+			name = "MDTranslator App Store";
+			packageProductDependencies = (
+			);
+			productName = MDTranslator;
+			productReference = 69716FD330B9BC4600D8C590 /* MDTranslator.app */;
+			productType = "com.apple.product-type.application";
+		};
 		699862742FD0B0B700582E86 /* MDTranslator */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 699862802FD0B0B800582E86 /* Build configuration list for PBXNativeTarget "MDTranslator" */;
@@ -104,7 +148,7 @@
 			);
 			name = MDTranslator;
 			packageProductDependencies = (
-				690723642FD720E8001505C5 /* Sparkle */,
+				696DC9DA30B9A59B00125833 /* Sparkle */,
 			);
 			productName = MDTranslator;
 			productReference = 699862752FD0B0B700582E86 /* MDTranslator.app */;
@@ -118,7 +162,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2650;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					699862742FD0B0B700582E86 = {
 						CreatedOnToolsVersion = 26.5;
@@ -135,7 +179,7 @@
 			mainGroup = 6998626C2FD0B0B700582E86;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				690723632FD720E8001505C5 /* XCLocalSwiftPackageReference "../../../../__03.-Github_Repositories/Sparkle" */,
+				696DC9D930B9A59B00125833 /* XCLocalSwiftPackageReference "../../../../../GitHub-Repos/002.-Github_Repositories/Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 699862762FD0B0B700582E86 /* Products */;
@@ -143,11 +187,19 @@
 			projectRoot = "";
 			targets = (
 				699862742FD0B0B700582E86 /* MDTranslator */,
+				69716FC830B9BC4600D8C590 /* MDTranslator App Store */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		69716FCF30B9BC4600D8C590 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		699862732FD0B0B700582E86 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -177,9 +229,35 @@
 			shellPath = /bin/sh;
 			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n#!/bin/bash\nset -euo pipefail\n\nREPO_ROOT=\"${SRCROOT}/../..\"\nRESOURCES=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/Resources\"\n\n# Python bundle\nif [ -d \"${REPO_ROOT}/python-bundle\" ]; then\n  rsync -a --delete \"${REPO_ROOT}/python-bundle/\" \"${RESOURCES}/python/\"\nelse\n  echo \"warning: python-bundle no encontrado. Ejecuta scripts/build-python-bundle.sh primero.\"\nfi\n\n# Backend FastAPI\nrsync -a --delete \"${REPO_ROOT}/src/\" \"${RESOURCES}/backend/src/\"\nrsync -a --delete \"${REPO_ROOT}/static/\" \"${RESOURCES}/backend/static/\"\ncp \"${REPO_ROOT}/pyproject.toml\" \"${RESOURCES}/backend/\"\ncp \"${REPO_ROOT}/uv.lock\" \"${RESOURCES}/backend/\"\n";
 		};
+		69716FCB30B9BC4600D8C590 /* Copy Python Bundle & Backend */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Python Bundle & Backend";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n#!/bin/bash\nset -euo pipefail\n\nREPO_ROOT=\"${SRCROOT}/../..\"\nRESOURCES=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/Resources\"\n\n# Python bundle\nif [ -d \"${REPO_ROOT}/python-bundle\" ]; then\n  rsync -a --delete \"${REPO_ROOT}/python-bundle/\" \"${RESOURCES}/python/\"\nelse\n  echo \"warning: python-bundle no encontrado. Ejecuta scripts/build-python-bundle.sh primero.\"\nfi\n\n# Backend FastAPI\nrsync -a --delete \"${REPO_ROOT}/src/\" \"${RESOURCES}/backend/src/\"\nrsync -a --delete \"${REPO_ROOT}/static/\" \"${RESOURCES}/backend/static/\"\ncp \"${REPO_ROOT}/pyproject.toml\" \"${RESOURCES}/backend/\"\ncp \"${REPO_ROOT}/uv.lock\" \"${RESOURCES}/backend/\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		69716FCA30B9BC4600D8C590 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		699862712FD0B0B700582E86 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -190,6 +268,88 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		69716FD130B9BC4600D8C590 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 10;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = V29BTBRY6G;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MDTranslator copy-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MDTranslator;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.edefrutos.md-translator.appstore";
+				PRODUCT_NAME = MDTranslator;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_STORE";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		69716FD230B9BC4600D8C590 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 10;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = V29BTBRY6G;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "MDTranslator copy-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = MDTranslator;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 3.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.edefrutos.md-translator.appstore";
+				PRODUCT_NAME = MDTranslator;
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) APP_STORE";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		6998627E2FD0B0B800582E86 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -224,6 +384,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -248,6 +409,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -287,6 +449,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -304,6 +467,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -316,7 +480,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
+				ENABLE_ENHANCED_SECURITY = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MDTranslator/Info.plist;
@@ -352,7 +521,12 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				ENABLE_APP_SANDBOX = NO;
+				ENABLE_ENHANCED_SECURITY = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = MDTranslator/Info.plist;
@@ -382,6 +556,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		69716FD030B9BC4600D8C590 /* Build configuration list for PBXNativeTarget "MDTranslator App Store" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				69716FD130B9BC4600D8C590 /* Debug */,
+				69716FD230B9BC4600D8C590 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		699862702FD0B0B700582E86 /* Build configuration list for PBXProject "MDTranslator" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -403,14 +586,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		690723632FD720E8001505C5 /* XCLocalSwiftPackageReference "../../../../__03.-Github_Repositories/Sparkle" */ = {
+		696DC9D930B9A59B00125833 /* XCLocalSwiftPackageReference "../../../../../GitHub-Repos/002.-Github_Repositories/Sparkle" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../../__03.-Github_Repositories/Sparkle";
+			relativePath = "../../../../../GitHub-Repos/002.-Github_Repositories/Sparkle";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		690723642FD720E8001505C5 /* Sparkle */ = {
+		696DC9DA30B9A59B00125833 /* Sparkle */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Sparkle;
 		};

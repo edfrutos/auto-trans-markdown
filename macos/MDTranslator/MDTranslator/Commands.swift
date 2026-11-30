@@ -73,12 +73,14 @@ struct AppCommands: Commands {
             }
         }
 
+#if !APP_STORE
         CommandGroup(after: .appInfo) {
             Button("Buscar actualizaciones…") {
                 UpdateManager.shared.checkForUpdates()
             }
             .disabled(!UpdateManager.shared.canCheckForUpdates)
         }
+#endif
     }
 
     // MARK: - Acciones privadas

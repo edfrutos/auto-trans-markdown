@@ -37,6 +37,8 @@ htmlcov/
 
 # --- Herramientas / IDE ---
 .DS_Store
+.com.greenworldsoft.syncfolderspro
+Icon?
 .idea/
 .vscode/
 *.swp
@@ -55,3 +57,4 @@ macos/MDTranslator/MDTranslator.xcodeproj/project.xcworkspace/xcuserdata/
 
 # --- Worktrees de agentes (Claude) ---
 .claude/worktrees/
+.build-cache/
