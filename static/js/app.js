@@ -290,7 +290,15 @@ function renderEstimateBlock(el, warnEl, data) {
     const tokens = Math.round(data.characters / 4);
     unitLabel = `~${tokens} tokens`;
   }
-  el.textContent = `~${data.segments} segmentos · ${unitLabel} · ~$${Number(data.estimated_cost_usd).toFixed(3)} (${data.model})${langNote}`;
+  // Sin segmentos nuevos = todo sale de la memoria de traducción (no hay coste).
+  // Importes por debajo de una milésima se muestran como «< $0.001», no «$0.000».
+  const cost = Number(data.estimated_cost_usd);
+  if (data.segments === 0) {
+    el.textContent = `Sin coste: todo está en la memoria de traducción (${data.model})${langNote}`;
+  } else {
+    const costLabel = cost > 0 && cost < 0.001 ? '< $0.001' : `~$${cost.toFixed(3)}`;
+    el.textContent = `~${data.segments} segmentos · ${unitLabel} · ${costLabel} (${data.model})${langNote}`;
+  }
   if (warnEl) {
     if (data.exceeds_threshold) {
       warnEl.textContent = `⚠ Estimación supera el umbral ($${Number(data.threshold_usd).toFixed(2)})`;
