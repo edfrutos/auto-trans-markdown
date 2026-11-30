@@ -73,6 +73,17 @@ struct AppCommands: Commands {
             }
         }
 
+        // MARK: Ayuda — política de privacidad y soporte (App Review 5.1.1: la
+        // política debe poder abrirse desde dentro de la app).
+        CommandGroup(replacing: .help) {
+            Button("Política de privacidad de MDTranslator") {
+                openWeb("https://efjdev.com/privacidad/#mdtranslator")
+            }
+            Button("Soporte de MDTranslator") {
+                openWeb("https://efjdev.com/soporte/")
+            }
+        }
+
 #if !APP_STORE
         CommandGroup(after: .appInfo) {
             Button("Buscar actualizaciones…") {
@@ -84,6 +95,12 @@ struct AppCommands: Commands {
     }
 
     // MARK: - Acciones privadas
+
+    /// Abre una página web en el navegador predeterminado.
+    private func openWeb(_ address: String) {
+        guard let url = URL(string: address) else { return }
+        NSWorkspace.shared.open(url)
+    }
 
     /// Abre un NSOpenPanel filtrado a archivos .md y publica el contenido vía notificación.
     private func openMarkdownFile() {
