@@ -21,7 +21,7 @@ Don't forget to set your \`API_KEY\` in the config file.
 ## Features
 
 - Fast and reliable
-- [Documentation](https://example.com/docs)
+- [Documentation](https://efjdev.com/mdtranslator/)
 - Works out of the box
 
 | Column | Description |
