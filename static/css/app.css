@@ -571,13 +571,26 @@ html.dark .diff-panel {
   padding-left: 0.35rem;
 }
 
+/* diff_prettyHtml() pone fondos pastel en línea (style="background:#e6ffe6"), que
+   ganan a esta hoja: en modo oscuro el texto claro quedaba sobre fondo claro.
+   `!important` impone los colores del tema. */
 .diff-panel ins {
-  background: rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.25) !important;
   text-decoration: none;
 }
 
 .diff-panel del {
-  background: rgba(239, 68, 68, 0.2);
+  background: rgba(239, 68, 68, 0.2) !important;
+}
+
+html.dark .diff-panel ins {
+  background: rgba(16, 185, 129, 0.3) !important;
+  color: #A7F3D0;
+}
+
+html.dark .diff-panel del {
+  background: rgba(239, 68, 68, 0.28) !important;
+  color: #FECACA;
 }
 
 /* ── Modo oscuro: pestañas y utilidades de Tailwind pensadas para fondo claro ──
