@@ -192,7 +192,6 @@ struct SettingsView: View {
                         Text("$")
                             .foregroundStyle(.secondary)
                         TextField("0.10", value: $estimateWarnUSD, format: .number.precision(.fractionLength(2)))
-                            .keyboardType(.decimalPad)
                     }
                     Text("Si la estimación de coste supera este valor, la UI web muestra un aviso naranja antes de traducir. Reinicia el servidor para aplicar el cambio.")
                         .font(.caption)
@@ -203,6 +202,7 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+#if !APP_STORE
                 // SYNC-01: sincronización de glosario y TM en iCloud Drive.
                 Section {
                     Toggle("Sincronizar datos vía iCloud Drive", isOn: $iCloudSyncEnabled)
@@ -230,6 +230,7 @@ struct SettingsView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
+#endif
 
                 // CRASH-01: opt-in informes de diagnóstico anónimos.
                 Section {

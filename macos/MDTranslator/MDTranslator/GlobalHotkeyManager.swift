@@ -52,6 +52,11 @@ final class GlobalHotkeyManager {
 
         // Monitor global: requiere Accesibilidad. Solo se crea si AX está concedida y aún no existe.
         // Si AX no está concedida, publicar notificación para que la UI muestre el banner.
+#if APP_STORE
+        // Mac App Store: sin monitor global (exigiría el permiso de Accesibilidad).
+        // El atajo ⌥⇧M funciona cuando MDTranslator está en primer plano.
+        return
+#else
         guard globalMonitor == nil else { return }
         guard AXIsProcessTrusted() else {
             NotificationCenter.default.post(name: .hotkeyNeedsAccessibility, object: nil)
@@ -64,6 +69,7 @@ final class GlobalHotkeyManager {
                 NotificationCenter.default.post(name: .globalHotkeyActivate, object: nil)
             }
         }
+#endif
     }
 
     /// Libera todos los monitores.
@@ -89,7 +95,12 @@ final class GlobalHotkeyManager {
     // MARK: - Permiso de Accesibilidad
 
     /// `true` si el permiso de Accesibilidad está concedido.
+#if APP_STORE
+    /// Mac App Store: la app nunca pide Accesibilidad, así que no hay banner ni aviso.
+    var isAccessibilityGranted: Bool { true }
+#else
     var isAccessibilityGranted: Bool { AXIsProcessTrusted() }
+#endif
 
     /// Muestra el diálogo nativo del sistema para conceder Accesibilidad,
     /// y abre Ajustes del Sistema como fallback por si el diálogo no aparece.

@@ -150,6 +150,12 @@ class ServerManager {
         if let dbPath = sync.effectiveDBPath {
             env["TM_DB_PATH"] = dbPath
         }
+#if APP_STORE
+        // Mac App Store (sandbox): el bundle es de solo lectura; salidas y datos van al contenedor.
+        let dataRoot = SyncManager.appStoreDataDir
+        env["OUTPUT_DIR"] = dataRoot.appendingPathComponent("output", isDirectory: true).path
+        env["DATA_DIR"] = dataRoot.appendingPathComponent("data", isDirectory: true).path
+#endif
         p.environment = env
 
         // terminationHandler DEBE usar Task { @MainActor [weak self] in } para Swift 6 (Pitfall 5).

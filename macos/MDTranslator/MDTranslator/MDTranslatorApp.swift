@@ -52,7 +52,9 @@ struct MDTranslatorApp: App {
 
         // SPARK-02: activar UpdateManager para que SUEnableAutomaticChecks (Info.plist)
         // arranque las comprobaciones periódicas de Sparkle desde el primer arranque.
+#if !APP_STORE
         let _ = { UpdateManager.shared.activate() }()
+#endif
 
         // SPARK-04: detectar "just-updated" comparando CFBundleVersion con el último
         // arranque. Si el build cambió y AX ya no está concedido (macOS revoca el permiso
@@ -164,11 +166,13 @@ struct MDTranslatorApp: App {
                 }
             }
             // SPARK-03: marcar updateAvailable para el badge del menú bar.
+#if !APP_STORE
             .onReceive(
                 NotificationCenter.default.publisher(for: .sparkleUpdateAvailable)
             ) { _ in
                 sparkleUpdateAvailable = true
             }
+#endif
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: windowWidth, height: windowHeight)
@@ -184,11 +188,13 @@ struct MDTranslatorApp: App {
         } label: {
             HStack(spacing: 2) {
                 Image(systemName: "translate")
+#if !APP_STORE
                 if sparkleUpdateAvailable {
                     Circle()
                         .fill(Color.orange)
                         .frame(width: 5, height: 5)
                 }
+#endif
             }
         }
         .menuBarExtraStyle(.menu)
