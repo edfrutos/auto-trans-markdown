@@ -11,8 +11,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
   <!-- Todo local (sin CDN): ver static/vendor/README.md y scripts/build-web-vendor.sh -->
   <link rel="stylesheet" href="/static/vendor/fonts.css">
-  <link rel="stylesheet" href="/static/vendor/tailwind.css?v=1">
-  <link rel="stylesheet" href="/static/css/app.css?v=4">
+  <!-- app.css antes que Tailwind, como con el CDN: así `hidden` y demás utilidades
+       prevalecen sobre los componentes (.btn-primary, etc.). -->
+  <link rel="stylesheet" href="/static/css/app.css?v=5">
+  <link rel="stylesheet" href="/static/vendor/tailwind.css?v=2">
 </head>
 <body class="bg-surface text-ink min-h-screen font-sans antialiased">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:ring-2 focus:ring-primary">
