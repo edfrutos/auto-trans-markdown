@@ -71,7 +71,7 @@ memoria TM) y coste predecible en lotes grandes.
   Markdown parsing, traducción, CLI
 - JavaScript (ES modules, vanilla) — web client en `static/js/`
 - HTML5 — SPA shell en `static/index.html`
-- CSS — estilos en `static/css/` + Tailwind CDN
+- CSS — estilos en `static/css/` + Tailwind compilado en `static/vendor/tailwind.css`
 
 ## Runtime
 
@@ -115,7 +115,7 @@ memoria TM) y coste predecible en lotes grandes.
 - stdlib: `asyncio`, `zipfile`, `pathlib`, `re`, `json`, `logging`, `sqlite3`,
   `hashlib`
 - Starlette — stack subyacente FastAPI (archivos estáticos, CORS, responses)
-- Tailwind CSS — desde `https://cdn.tailwindcss.com` en `static/index.html`
+- Tailwind CSS, fuentes y librerías JS (marked, DOMPurify, diff-match-patch) — servidos desde `static/vendor/`, sin CDN; se regeneran con `scripts/build-web-vendor.sh` (config en `tailwind.config.js`)
 
 ## Configuration
 

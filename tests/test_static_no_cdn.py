@@ -1,0 +1,24 @@
+"""La interfaz web no debe cargar recursos de terceros (privacidad y Mac App Store)."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "static" / "index.html"
+URL_ATTR = re.compile(r'(?:src|href)\s*=\s*["\'](https?:)?//', re.IGNORECASE)
+
+
+def test_index_sin_recursos_externos():
+    html = INDEX.read_text(encoding="utf-8")
+    externos = [m.group(0) for m in URL_ATTR.finditer(html)]
+    assert externos == [], f"index.html carga recursos externos: {externos}"
+
+
+def test_vendor_presente():
+    vendor = ROOT / "static" / "vendor"
+    for nombre in ("tailwind.css", "fonts.css", "marked.min.js", "purify.min.js", "diff-match-patch.js"):
+        assert (vendor / nombre).is_file(), f"falta static/vendor/{nombre}"
+    css = (vendor / "fonts.css").read_text(encoding="utf-8")
+    assert "googleapis" not in css and "gstatic" not in css
