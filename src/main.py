@@ -35,6 +35,7 @@ from .html_export import markdown_to_html
 from .pdf_export import markdown_to_pdf
 from .pipeline import DEFAULT_GLOSSARY_PATH, TranslateOptions, translate_markdown
 from .review import build_draft, finalize_draft
+from .static_mime import init_mimetypes
 from .target_langs import (
     out_name_for_lang,
     parse_target_langs,
@@ -50,6 +51,7 @@ from .validator import validation_to_dict
 
 load_dotenv()
 logger = logging.getLogger(__name__)
+init_mimetypes()
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = ROOT / "static"
