@@ -384,7 +384,7 @@ final class BatchJobManager {
             // p.executableURL, no p.launchPath (deprecated) — pitfall de CLAUDE.md
             p.executableURL = URL(fileURLWithPath: "/usr/bin/unzip")
             // Heredar entorno del proceso padre (pitfall 1 — nunca reemplazar completamente)
-            var env = ProcessInfo.processInfo.environment
+            let env = ProcessInfo.processInfo.environment
             p.environment = env
             // -o: overwrite (D-07)
             // -j: junk paths / T-18-03: previene zip slip

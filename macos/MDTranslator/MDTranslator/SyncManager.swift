@@ -199,7 +199,7 @@ final class SyncManager: ObservableObject {
                 try? FileManager.default.copyItem(at: src, to: dst)
             } else {
                 // Ya existe en local — ofrecer sobrescribir
-                try? FileManager.default.replaceItemAt(dst, withItemAt: src)
+                _ = try? FileManager.default.replaceItemAt(dst, withItemAt: src)
             }
         }
 
@@ -210,7 +210,7 @@ final class SyncManager: ObservableObject {
             if !FileManager.default.fileExists(atPath: dst.path) {
                 try? FileManager.default.copyItem(at: src, to: dst)
             } else {
-                try? FileManager.default.replaceItemAt(dst, withItemAt: src)
+                _ = try? FileManager.default.replaceItemAt(dst, withItemAt: src)
             }
         }
 
