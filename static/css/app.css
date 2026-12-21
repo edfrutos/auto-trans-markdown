@@ -714,3 +714,14 @@ input.input-select {
   padding-right: 0.875rem;
   cursor: text;
 }
+
+/* Barra de acciones: tras traducir aparecen más botones y, con la ventana al ancho
+   mínimo, el último se salía por la derecha. Ahora saltan de línea sin partir texto. */
+#action-bar .btn-primary,
+#action-bar .btn-secondary {
+  white-space: nowrap;
+}
+
+#action-bar #progress-wrap {
+  min-width: 12rem;
+}
