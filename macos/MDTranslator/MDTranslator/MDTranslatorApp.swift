@@ -10,6 +10,7 @@
 //           SPARK-03 — badge en menú bar cuando hay actualización disponible.
 //           SPARK-04 — detectar just-updated y abrir Settings si AX fue revocado.
 // Phase 29: SETTINGS-01 — Settings scene nativa (⌘,); sheet queda solo para primera ejecución.
+import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -23,9 +24,16 @@ struct MDTranslatorApp: App {
     /// SPARK-03: true cuando Sparkle encuentra una versión nueva en el appcast.
     @State private var sparkleUpdateAvailable = false
 
+    /// Primera ejecución (sin claves): la ventana de arranque se abre más grande para que la
+    /// sheet de Configuración quepa entera dentro de ella.
+    @State private var needsSetup = !KeychainManager.hasAnyKey
+
+    private var splashWidth: CGFloat  { needsSetup ? 640 : 400 }
+    private var splashHeight: CGFloat { needsSetup ? 640 : 220 }
+
     // Dimensiones de ventana según estado del servidor.
-    private var windowWidth: CGFloat  { serverManager.state == .running ? 1_100 : 400 }
-    private var windowHeight: CGFloat { serverManager.state == .running ? 720   : 220 }
+    private var windowWidth: CGFloat  { serverManager.state == .running ? 1_100 : splashWidth }
+    private var windowHeight: CGFloat { serverManager.state == .running ? 720   : splashHeight }
 
     var body: some Scene {
         // Compartir serverManager con AppDelegate y ServiceHandler.
@@ -91,6 +99,9 @@ struct MDTranslatorApp: App {
                         // pantalla completa (con un tamaño fijo quedaba centrada con márgenes vacíos).
                         .frame(minWidth: 900, idealWidth: windowWidth, maxWidth: .infinity,
                                minHeight: 600, idealHeight: windowHeight, maxHeight: .infinity)
+                        // Al pasar del arranque a la interfaz la ventana crece: que no se salga.
+                        .background(WindowFitter(preferredSize: CGSize(width: 1_100, height: 720),
+                                                 minimumSize: CGSize(width: 900, height: 600)))
                         // DROP-01: acepta .md arrastrados directamente sobre la ventana
                         .onDrop(of: [UTType.fileURL], isTargeted: $isDropTargeted) { providers in
                             handleFileDrop(providers: providers)
@@ -103,14 +114,14 @@ struct MDTranslatorApp: App {
                         )
                 } else {
                     SplashView(serverManager: serverManager)
-                        .frame(width: 400, height: 220)
+                        .frame(width: splashWidth, height: splashHeight)
                 }
             }
             .animation(.easeInOut(duration: 0.3), value: serverManager.state == .running)
             // Sheet de configuración — solo para primera ejecución (sin API keys en Keychain)
             // y para SPARK-04 (post-update + AX revocado). ⌘, usa la Settings scene nativa.
             .sheet(isPresented: $showSettings) {
-                SettingsView(serverManager: serverManager)
+                SettingsView(serverManager: serverManager, isSheet: true)
             }
             // Sheet de lote SSE — se activa desde AppDelegate (drag Dock) o Commands (⌘⇧B).
             .sheet(isPresented: $showBatchSheet) {
@@ -238,5 +249,52 @@ struct MDTranslatorApp: App {
             NSApp.delegate?.application?(NSApp, open: markdownURLs)
         }
         return !providers.isEmpty
+    }
+}
+
+// MARK: - Ajuste de la ventana a la pantalla
+
+/// Coloca la ventana dentro del área visible de la pantalla cuando aparece la interfaz web.
+/// Solo actúa si la ventana es menor que el mínimo (viene del arranque) o se sale de la
+/// pantalla; si ya cabe, respeta el tamaño y la posición que dejó el usuario.
+private struct WindowFitter: NSViewRepresentable {
+    let preferredSize: CGSize
+    let minimumSize: CGSize
+
+    func makeNSView(context: Context) -> FitterView {
+        let view = FitterView()
+        view.preferredSize = preferredSize
+        view.minimumSize = minimumSize
+        return view
+    }
+
+    func updateNSView(_ nsView: FitterView, context: Context) {}
+
+    final class FitterView: NSView {
+        var preferredSize: CGSize = .zero
+        var minimumSize: CGSize = .zero
+
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            // Fuera del ciclo de layout actual: cambiar el frame dentro de él no es seguro.
+            DispatchQueue.main.async { [weak self] in self?.fitWindow() }
+        }
+
+        private func fitWindow() {
+            guard let window, !window.styleMask.contains(.fullScreen),
+                  let visible = (window.screen ?? NSScreen.main)?.visibleFrame else { return }
+
+            let frame = window.frame
+            let tooSmall = frame.width < minimumSize.width || frame.height < minimumSize.height
+            guard tooSmall || !visible.contains(frame) else { return }
+
+            let base = tooSmall ? preferredSize : frame.size
+            let width = min(base.width, visible.width)
+            let height = min(base.height, visible.height)
+            window.setFrame(CGRect(x: visible.midX - width / 2,
+                                   y: visible.midY - height / 2,
+                                   width: width, height: height),
+                            display: true)
+        }
     }
 }

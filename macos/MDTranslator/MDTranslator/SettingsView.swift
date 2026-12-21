@@ -6,12 +6,16 @@
 // Phase 29: SETTINGS-01 — usa @Environment(\.dismiss); funciona tanto como Settings scene
 //           como como sheet modal para primera ejecución.
 //           SETTINGS-04 — rastrea valores iniciales; reinicia servidor si cambian al cerrar.
+import AppKit
 import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     /// Referencia al ServerManager para reiniciar el servidor tras un cambio de provider.
     var serverManager: ServerManager
+    /// `true` cuando se presenta como sheet (primera ejecución): usa una altura menor para
+    /// que la cabecera y los botones queden siempre dentro de la ventana que la contiene.
+    var isSheet = false
 
     @State private var openAIKey = KeychainManager.load(account: KeychainManager.openAIKeyAccount) ?? ""
     @State private var deepLKey  = KeychainManager.load(account: KeychainManager.deepLKeyAccount)  ?? ""
@@ -52,6 +56,17 @@ struct SettingsView: View {
     private var canSave: Bool {
         !openAIKey.trimmingCharacters(in: .whitespaces).isEmpty ||
         !deepLKey.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    /// Altura del formulario, limitada a la pantalla. Con un valor fijo de 880 pt la ventana
+    /// no cabía en un MacBook Pro de 14" y se cortaban el texto y los botones (App Review,
+    /// Guideline 4). Si no cabe entero, el formulario se desplaza.
+    private var formHeight: CGFloat {
+        let ideal: CGFloat = provider == "openai" ? 880 : 720
+        if isSheet { return min(ideal, 460) }
+        // 220 pt reservados para barra de título, cabecera, avisos, botones y margen.
+        let available = (NSScreen.main?.visibleFrame.height ?? 800) - 220
+        return min(ideal, max(available, 320))
     }
 
     var body: some View {
@@ -98,7 +113,8 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
 
                         // PREF-03: URL base alternativa (Ollama, Azure, proxy)
-                        TextField("https://api.openai.com/v1  (vacío = por defecto)", text: $openAIBaseURL)
+                        TextField("URL base", text: $openAIBaseURL,
+                                  prompt: Text(verbatim: "https://api.openai.com/v1"))
                             .textContentType(.URL)
                         Text("URL base alternativa para Ollama, Azure OpenAI o cualquier proxy compatible. Se guarda en el Keychain. Vacío = API oficial de OpenAI.")
                             .font(.caption)
@@ -111,7 +127,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    SecureField("sk-…", text: $openAIKey)
+                    SecureField("Clave", text: $openAIKey, prompt: Text(verbatim: "sk-…"))
                         .textContentType(.password)
                     Text("Necesaria para el proveedor OpenAI (modelo \(openAIModel) activo).")
                         .font(.caption)
@@ -123,7 +139,7 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    SecureField("", text: $deepLKey)
+                    SecureField("Clave", text: $deepLKey)
                         .textContentType(.password)
                     Text("Necesaria para el proveedor DeepL.")
                         .font(.caption)
@@ -176,7 +192,7 @@ struct SettingsView: View {
                         Text("Formal").tag("formal")
                         Text("Informal").tag("informal")
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu) // segmentado recortaba «Neutro (automático)»
                     Text("Se aplica como valor inicial del selector de tono en cada sesión. En DeepL, Formal y Informal se mapean a formality=more/less.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -188,11 +204,8 @@ struct SettingsView: View {
 
                 // EST-03: umbral de aviso de coste estimado.
                 Section {
-                    HStack {
-                        Text("$")
-                            .foregroundStyle(.secondary)
-                        TextField("0.10", value: $estimateWarnUSD, format: .number.precision(.fractionLength(2)))
-                    }
+                    TextField("Importe en dólares", value: $estimateWarnUSD,
+                              format: .number.precision(.fractionLength(2)))
                     Text("Si la estimación de coste supera este valor, la UI web muestra un aviso naranja antes de traducir. Reinicia el servidor para aplicar el cambio.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
@@ -245,7 +258,8 @@ struct SettingsView: View {
                 }
             }
             .formStyle(.grouped)
-            .frame(height: provider == "openai" ? 880 : 720) // EST-03: +100 por nueva sección umbral
+            .scrollIndicatorsFlash(onAppear: true)
+            .frame(height: formHeight)
 
             // MARK: Banner Accesibilidad (hotkey ⌥⇧M)
             // Tras una actualización Sparkle, macOS revoca el permiso porque la firma cambia.
@@ -320,7 +334,7 @@ struct SettingsView: View {
             }
             .padding(20)
         }
-        .frame(width: 460)
+        .frame(width: 520)
         .onAppear {
             accessibilityGranted = GlobalHotkeyManager.shared.isAccessibilityGranted
             // SETTINGS-04: snapshot de valores que afectan al servidor, para detectar
